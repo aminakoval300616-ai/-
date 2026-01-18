@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Викторина «Суперсила здоровья»</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #e0f7fa;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.15);
+        }
+        h1 {
+            color: #00796b;
+            margin-bottom: 25px;
+        }
+        .question {
+            font-size: 1.3em;
+            margin: 25px 0;
+            color: #01579b;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 25px auto;
+            max-width: 550px;
+        }
+        button {
+            padding: 17px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            background: linear-gradient(145deg, #4db6ac, #26a69a);
+            color: white;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        button:hover {
+            background: linear-gradient(145deg, #00897b, #00796b);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .feedback {
+            margin: 20px;
+            font-size: 1.15em;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #f9fbe7;
+        }
+        .hidden {
+            display: none;
+        }
+        .certificate-container {
+            margin: 30px auto;
+            padding: 20px;
+            background: #fffde7;
+            border-radius: 15px;
+            border: 3px dashed #ffb300;
+        }
+        .certificate-frame {
+            border: 15px solid #ffd54f;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            margin: 20px auto;
+            max-width: 700px;
+        }
+        .certificate-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        .print-button {
+            background: linear-gradient(145deg, #ff9800, #f57c00);
+            margin: 20px;
+            padding: 15px 30px;
+            font-size: 1.2em;
+        }
+        .print-button:hover {
+            background: linear-gradient(145deg, #f57c00, #e65100);
+        }
+        .score-display {
+            font-size: 1.3em;
+            color: #d84315;
+            background: #ffecb3;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 300px;
+        }
+        .certificate-link {
+            display: inline-block;
+            margin: 15px;
+            padding: 12px 25px;
+            background: #2196f3;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+        .certificate-link:hover {
+            background: #0d47a1;
+            transform: scale(1.05);
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 600px;
+            text-align: left;
+            font-size: 0.95em;
+        }
+        .instructions h4 {
+            margin-top: 0;
+            color: #1565c0;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .certificate-frame {
+                border: none;
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Викторина «Суперсила здоровья» 🎉</h1>
+        <div id="quiz">
+            <div id="question-container">
+                <p id="question" class="question"></p>
+                <div id="options" class="options"></div>
+            </div>
+            <div id="feedback" class="feedback"></div>
+            <button id="next-btn" class="hidden no-print">Далее ▶</button>
+        </div>
+        
+        <div id="result" class="hidden">
+            <h2>Поздравляем! Ты — настоящий эксперт здоровья! 🏆</h2>
+            <div class="score-display">
+                Правильных ответов: <span id="score">0</span> из 10
+            </div>
+            
+            <div id="certificate" class="certificate-container hidden">
+                <h3>🎓 Твой сертификат успеха 🎓</h3>
+                
+                <!-- Ссылка на сертификат Piktochart -->
+                <div class="certificate-frame">
+                    <p style="font-size: 1.1em; margin-bottom: 20px;">
+                        <strong>Ты успешно прошёл викторину!</strong><br>
+                        Получи свой именной сертификат:
+                    </p>
+                    
+                    <a href="https://create.piktochart.com/output/69594269-" 
+                       target="_blank" 
+                       class="certificate-link">
+                       🏆 Открыть сертификат в Piktochart
+                    </a>
+                    
+                    <div class="instructions">
+                        <h4>Как получить сертификат:</h4>
+                        <ol>
+                            <li><strong>Нажмите на ссылку выше</strong> - откроется страница с сертификатом</li>
+                            <li>В правом верхнем углу нажмите кнопку <strong>"Download"</strong> (Скачать)</li>
+                            <li>Выберите формат файла: <strong>PNG</strong> или <strong>PDF</strong></li>
+                            <li>Сохраните файл на компьютер</li>
+                            <li>Распечатайте сертификат и повесьте на видное место!</li>
+                        </ol>
+                    </div>
+                    
+                    <p style="color: #666; font-style: italic; margin-top: 20px;">
+                        Сертификат подтверждает, что ты освоил все 5 суперсил здоровья!
+                    </p>
+                </div>
+                
+                <!-- Альтернативный сертификат для печати (если Piktochart недоступен) -->
+                <div id="printable-certificate" class="certificate-frame hidden">
+                    <h2 style="color: #ff6f00;">СЕРТИФИКАТ</h2>
+                    <p>Награждается</p>
+                    <h3 style="color: #1976d2;">ЮНЫЙ ЭКСПЕРТ ЗДОРОВЬЯ</h3>
+                    <p>за успешное прохождение курса</p>
+                    <p><strong>«Привет, Здоровье!»</strong></p>
+                    <p>и освоение суперсил:</p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>✅ Суперсила чистоты</li>
+                        <li>✅ Суперсила витаминов</li>
+                        <li>✅ Суперсила движения</li>
+                        <li>✅ Суперсила отдыха</li>
+                        <li>✅ Суперсила хорошего настроения</li>
+                    </ul>
+                    <p>Результат викторины: <strong><span id="print-score">0</span>/10 правильных ответов</strong></p>
+                    <p>Дата: <span id="current-date"></span></p>
+                    <p style="margin-top: 20px; font-size: 0.9em; color: #666;">
+                        Поздравляем! Ты стал настоящим защитником здоровья!
+                    </p>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <button class="print-button no-print" onclick="printCertificate()">
+                        🖨 Распечатать упрощенный сертификат
+                    </button>
+                    <button class="print-button no-print" onclick="window.print()">
+                        🖨 Распечатать эту страницу
+                    </button>
+                </div>
+            </div>
+            
+            <button id="show-certificate" class="no-print" style="margin-top: 20px; padding: 20px 40px; font-size: 1.2em;">
+                🎓 ПОЛУЧИТЬ СЕРТИФИКАТ
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Что нужно делать утром, чтобы быть бодрым?",
+                options: ["Смотреть мультики", "Делать зарядку", "Есть конфеты"],
+                answer: 1,
+                feedback: "✅ Правильно! Зарядка помогает проснуться и даёт силы на весь день!"
+            },
+            {
+                question: "Какая еда даёт больше силы?",
+                options: ["Фрукты и овощи", "Чипсы", "Газировка"],
+                answer: 0,
+                feedback: "✅ Верно! Фрукты и овощи полны витаминов — они делают нас сильными!"
+            },
+            {
+                question: "Когда нужно мыть руки?",
+                options: ["Только до прогулки", "Перед едой и после туалета", "Никогда"],
+                answer: 1,
+                feedback: "✅ Правильно! Мытьё рук защищает от микробов!"
+            },
+            {
+                question: "Как правильно чистить зубы?",
+                options: ["Быстро провести щёткой", "Два раза в день по 2 минуты", "Только по выходным"],
+                answer: 1,
+                feedback: "✅ Верно! Чистить зубы нужно два раза в день по 2 минуты!"
+            },
+            {
+                question: "Что помогает нам хорошо спать?",
+                options: ["Вечерние мультики", "Вечерний ритуал (умыться, надеть пижаму)", "Активные игры перед сном"],
+                answer: 1,
+                feedback: "✅ Правильно! Ритуалы помогают настроиться на сон!"
+            },
+            {
+                question: "Какая игра полезна на свежем воздухе?",
+                options: ["Подвижная игра", "Посидим на лавочке", "Игры в телефое"],
+                answer: 0,
+                feedback: "✅ Верно! Подвижные игры на воздухе укрепляют здоровье!"
+            },
+            {
+                question: "Что нужно делать перед сном?",
+                options: ["Есть сладкое", "Умываться и чистить зубы", "Смотреть страшные сказки"],
+                answer: 1,
+                feedback: "✅ Правильно! Чистота перед сном — залог здоровья!"
+            },
+            {
+                question: "Что такое «полезная еда»?",
+                options: ["Фастфуд", "Овощи, фрукты, каша", "Только сладости"],
+                answer: 1,
+                feedback: "✅ Верно! Полезная еда даёт нам энергию и витамины!"
+            },
+            {
+                question: "Зачем нам нужно мыть руки с мылом?",
+                options: ["Чтобы они пахли", "Чтобы смыть микробы", "Чтобы было весело"],
+                answer: 1,
+                feedback: "✅ Правильно! Мыло побеждает микробов!"
+            },
+            {
+                question: "Что поднимает настроение?",
+                options: ["Здоровые привычки", "Капризы", "Ничего"],
+                answer: 0,
+                feedback: "✅ Верно! Когда мы здоровы, мы счастливы!"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const questionEl = document.getElementById('question');
+        const optionsEl = document.getElementById('options');
+        const feedbackEl = document.getElementById('feedback');
+        const nextBtn = document.getElementById('next-btn');
+        const quizEl = document.getElementById('quiz');
+        const resultEl = document.getElementById('result');
+        const scoreEl = document.getElementById('score');
+        const printScoreEl = document.getElementById('print-score');
+        const certificateEl = document.getElementById('certificate');
+        const showCertificateBtn = document.getElementById('show-certificate');
+        const currentDateEl = document.getElementById('current-date');
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            questionEl.textContent = q.question;
+            optionsEl.innerHTML = '';
+            q.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.onclick = () => selectAnswer(index);
+                optionsEl.appendChild(button);
+            });
+            feedbackEl.textContent = '';
+            nextBtn.classList.add('hidden');
+        }
+
+        function selectAnswer(selectedIndex) {
+            const q = questions[currentQuestion];
+            if (selectedIndex === q.answer) {
+                score++;
+                feedbackEl.textContent = q.feedback;
+                feedbackEl.style.backgroundColor = '#e8f5e9';
+                feedbackEl.style.color = '#2e7d32';
+            } else {
+                feedbackEl.textContent = `❌ Попробуй ещё! Правильный ответ: ${q.options[q.answer]}`;
+                feedbackEl.style.backgroundColor = '#ffebee';
+                feedbackEl.style.color = '#c62828';
+            }
+            nextBtn.classList.remove('hidden');
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        });
+
+        function showResult() {
+            quizEl.classList.add('hidden');
+            resultEl.classList.remove('hidden');
+            scoreEl.textContent = score;
+            
+            // Установка текущей даты для сертификата
+            const now = new Date();
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            currentDateEl.textContent = now.toLocaleDateString('ru-RU', options);
+        }
+
+        showCertificateBtn.addEventListener('click', () => {
+            certificateEl.classList.remove('hidden');
+            showCertificateBtn.classList.add('hidden');
+            printScoreEl.textContent = score;
+            
+            // Прокрутка к сертификату
+            certificateEl.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function printCertificate() {
+            // Показать упрощенный сертификат для печати
+            document.getElementById('printable-certificate').classList.remove('hidden');
+            
+            // Скрыть другие элементы при печати
+            document.querySelectorAll('.no-print').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            // Вызвать печать
+            window.print();
+            
+            // Вернуть всё обратно после печати
+            setTimeout(() => {
+                document.getElementById('printable-certificate').classList.add('hidden');
+                document.querySelectorAll('.no-print').forEach(el => {
+                    el.classList.remove('hidden');
+                });
+            }, 100);
+        }
+
+        // Запуск викторины
+        loadQuestion();
+    </script>
+</body>
+</html>
